@@ -50,8 +50,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const rawAuthorization = req.headers?.authorization || req.headers?.Authorization;
-  const token = extractBearerToken(rawAuthorization);
+  const token = extractBearerToken(req.headers);
 
   if (!token) return res.status(401).json({ error: 'Authentication required' });
 
