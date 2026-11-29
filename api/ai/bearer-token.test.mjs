@@ -25,3 +25,23 @@ test('rejects duplicate authorization header values as ambiguous', () => {
   assert.equal(extractBearerToken(['Bearer first-token', 'Bearer second-token']), '');
   assert.equal(extractBearerToken(['Basic credentials', 'Bearer second-token']), '');
 });
+
+test('reads authorization header objects case-insensitively', () => {
+  assert.equal(extractBearerToken({ authorization: 'Bearer lower-token' }), 'lower-token');
+  assert.equal(extractBearerToken({ AUTHORIZATION: 'Bearer upper-token' }), 'upper-token');
+});
+
+test('rejects duplicate case-variant authorization header properties', () => {
+  assert.equal(
+    extractBearerToken({
+      authorization: 'Bearer first-token',
+      Authorization: 'Bearer second-token',
+    }),
+    ''
+  );
+});
+
+test('rejects header objects without a usable authorization value', () => {
+  assert.equal(extractBearerToken({ 'content-type': 'application/json' }), '');
+  assert.equal(extractBearerToken({ authorization: undefined }), '');
+});
