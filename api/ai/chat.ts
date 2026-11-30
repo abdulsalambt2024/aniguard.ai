@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { allowAssistantRequest } from './chat-rate-limit.mjs';
 import { extractBearerToken } from './bearer-token.mjs';
+import { logAssistantFailure } from './safe-error-log.mjs';
 
 type ChatRole = 'user' | 'assistant';
 type ChatItem = { role: ChatRole; parts: string };
@@ -106,7 +107,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     if (!reply) return res.status(502).json({ error: 'Assistant returned an empty response' });
     return res.status(200).json({ reply });
   } catch (error) {
-    console.error('AniGuard AI route failed:', error instanceof Error ? error.message : 'Unknown error');
+    logAssistantFailure(error);
     return res.status(502).json({ error: 'Assistant request failed' });
   }
 }
