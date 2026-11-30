@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRateLimiter } from './chat-rate-limit.mjs';
+import { logAssistantFailure } from './safe-error-log.mjs';
 
 test('allows the configured request count and blocks the next request', () => {
   const limiter = createRateLimiter({ limit: 3, windowMs: 60_000, now: () => 1_000 });
@@ -48,4 +49,15 @@ test('rejects empty user identifiers', () => {
   assert.equal(limiter.allow(''), false);
   assert.equal(limiter.allow('   '), false);
   assert.equal(limiter.size, 0);
+});
+
+test('logs a fixed assistant failure label without provider exception details', () => {
+  const messages = [];
+  const providerError = new Error('GEMINI_API_KEY=synthetic-secret and private request metadata');
+
+  logAssistantFailure(providerError, (message) => messages.push(message));
+
+  assert.deepEqual(messages, ['AniGuard AI route failed']);
+  assert.equal(messages.join(' ').includes('synthetic-secret'), false);
+  assert.equal(messages.join(' ').includes('private request metadata'), false);
 });
