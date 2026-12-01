@@ -43,3 +43,12 @@ The web prototype remains separate from the AniGuard 2.0 farmer API/database. Re
 5. Implement trusted server-side RBAC before enabling admin operations.
 
 No PR merge, production deployment, project transfer, domain change, live Supabase migration/RLS change or secret exposure occurred in this update.
+
+
+## Latest verification on 1 December documentation head
+
+The 1 December progress-log commit is `e6ae3370d109317282953f1a91feccf0525f128f`. Both workflow runs triggered for that branch head completed successfully:
+- [Run 46564465063](https://github.com/abdulsalambt2024/aniguard.ai/actions/runs/46564465063): 14 tests passed, 0 failed; TypeScript, targeted ESLint and Vite production build passed.
+- [Run 46564458466](https://github.com/abdulsalambt2024/aniguard.ai/actions/runs/46564458466): 14 tests passed, 0 failed; TypeScript, targeted ESLint and Vite production build passed.
+
+The UI currently displays the explicit banner: “PROTOTYPE DEMO — sample/local data only. This web UI is not yet connected to live farmer records. Do not enter real personal or animal-health data.” Sample marketplace listings are also marked “Demo listing”. This is the current synthetic-data boundary for the separate web prototype.
