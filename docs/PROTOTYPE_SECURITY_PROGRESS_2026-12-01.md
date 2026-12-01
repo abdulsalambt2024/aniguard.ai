@@ -52,3 +52,15 @@ The 1 December progress-log commit is `e6ae3370d109317282953f1a91feccf0525f128f`
 - [Run 46564458466](https://github.com/abdulsalambt2024/aniguard.ai/actions/runs/46564458466): 14 tests passed, 0 failed; TypeScript, targeted ESLint and Vite production build passed.
 
 The UI currently displays the explicit banner: “PROTOTYPE DEMO — sample/local data only. This web UI is not yet connected to live farmer records. Do not enter real personal or animal-health data.” Sample marketplace listings are also marked “Demo listing”. This is the current synthetic-data boundary for the separate web prototype.
+
+
+## Demonstration safety re-check — 1 December follow-up
+
+Re-audited the separate web prototype while preparing the farmer MVP demo:
+- The prototype UI still displays the explicit banner: **PROTOTYPE DEMO — sample/local data only. This web UI is not yet connected to live farmer records. Do not enter real personal or animal-health data.**
+- The latest recorded workflow run `46564465063` completed successfully with 14 assistant request guard tests, TypeScript, targeted ESLint, and Vite production build.
+- No web code change was needed in this follow-up.
+- No Vercel project is linked to `abdulsalambt2024/aniguard.ai` in the selected primary account; project creation/relinking remains an owner approval item.
+- This web prototype is not part of the authenticated farmer end-to-end acceptance path.
+
+The web UI must remain clearly identified as synthetic/local demo content until a separately approved, authenticated integration is completed. No project transfer, relink, domain change, production deployment, or secret configuration was performed.
