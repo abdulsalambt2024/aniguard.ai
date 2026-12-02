@@ -55,3 +55,10 @@ The build emitted non-blocking npm deprecation warnings for Recharts 2.15.4 and 
 5. Integrate with the farmer API only through a separately reviewed authenticated contract; retain synthetic-data labels until live integration is tested.
 
 No PR merge, production deployment, project transfer, domain change, live Supabase migration/RLS change, or secret exposure occurred.
+
+
+## Vercel linkage clarification — 2 December follow-up
+
+A read-only Vercel lookup shows that the existing project named \`aniguard.ai\` is connected to \`beinghayat/aniguard.ai\`, branch \`main\`, commit \`c641a3f8026b606a9ec37f8bc3cf988536dd1389\`. Its latest recorded deployment is READY with target \`production\` (deployment \`dpl_o5Tpr3H1mK9pFAPgMFrmg5z5TV3L\`). It is not connected to this repository, \`abdulsalambt2024/aniguard.ai\`.
+
+No transfer, relink, repoint, domain change, or deployment action was taken. Keep the existing project untouched until the owner explicitly approves any linkage change.
