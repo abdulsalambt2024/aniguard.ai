@@ -1,36 +1,36 @@
-# AniGuard Web Prototype Security Progress — 8 December 2026
+# AniGuard Web Prototype Security Progress — 9 December 2026
 
-**Audit time:** 8 December 2026, 08:06 IST  
+**Audit time:** 9 December 2026, 08:17 IST  
 **Repository:** abdulsalambt2024/aniguard.ai  
 **Branch:** security/prototype-demo-guard  
-**Prior documented head:** cb6bf703944f6b97b1fe59afd1ceb0bb47f50a7e  
+**Audited head:** 0613eab10b694eaedd1829e8504e99837a5a48a5  
 **PR #1:** remains open/draft/unmerged; no merge action taken.
 
-## Repository and CI
+## Repository and exact-head CI
 
-- Branch existence confirmed through GitHub branch search.
-- Re-read the 7 December security progress log.
-- Exact-head push workflow 47468755628 for cb6bf703944f6b97b1fe59afd1ceb0bb47f50a7e completed successfully.
-- Inspected the job: request-guard tests, TypeScript check, targeted ESLint and Vite production build all passed.
-- No application source changes were made in this audit.
+- Re-read the requested branch ref and the prior 8 December security report.
+- Exact-head push workflow 47972346731 completed successfully.
+- Exact-head pull-request workflow 47972355202 completed successfully.
+- Workflow name: Web prototype checks.
+- Earlier documented checks include request-guard tests, TypeScript, targeted ESLint and Vite build; the current run summaries confirm success, but no fresh source-level changes were made in this pass.
 
 ## Deployment/linkage
 
-- No Vercel deployment was returned for the requested security branch in the primary account.
-- The previously documented aniguard.ai Vercel project is linked to beinghayat/aniguard.ai, not this requested repository/branch. It remains untouched.
-- No project linking, transfer, domain change or production action was attempted.
+- No deployment for the requested security branch was established in this audit.
+- The previously documented Vercel project named aniguard.ai is linked to beinghayat/aniguard.ai, not this repository/branch.
+- No project linkage, transfer, domain change or production action was attempted.
 
 ## Security posture and limitations
 
-- Strict Bearer-token parsing and malformed/duplicate Authorization rejection.
-- Supabase Auth JWT verification before server-side Gemini invocation.
+- Strict Bearer-token parsing and malformed/duplicate Authorization rejection are present in the documented prototype.
+- Supabase Auth JWT verification precedes server-side Gemini invocation.
 - Gemini credential remains server-side.
 - Rate limiting is per-instance, not durable/shared production rate limiting.
 - Fixed-label error logging avoids serializing provider exception details.
 - Admin UI is not authorization; trusted server-side RBAC remains required.
 - Sample/local-data banner remains; do not enter real farmer or animal-health records.
 - Web app is not fully integrated with farmer API/database.
-- Authenticated AI route needs approved server-only credentials for preview-session acceptance.
+- Authenticated AI route needs approved server-only credentials for authenticated preview-session acceptance.
 - Disease-image classification remains disabled/unvalidated.
 
 ## Blockers
@@ -42,4 +42,4 @@
 5. Reviewed farmer API integration contract.
 6. No clinical validation for image disease classification.
 
-No PR merge, production deployment, project transfer, domain change, live Supabase migration/RLS change, or secret exposure occurred. This record is documentation-only.
+No source changes, PR merge, production deployment, project transfer, domain change, live Supabase migration/RLS change, or secret exposure occurred in this audit.
